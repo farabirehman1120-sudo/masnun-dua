@@ -1,0 +1,2783 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="navy">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>সকাল-সন্ধ্যার মাসনূন দোয়া ও তসবিহ ট্র্যাকার</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Scheherazade+New:wght@400;700&family=Tiro+Bangla&display=swap" rel="stylesheet">
+<style>
+  :root,
+  [data-theme="navy"],
+  [data-theme="dark"] {
+    --bg: #0c1320;
+    --bg-elev: #162033;
+    --bg-card: #121b2c;
+    --bg-card-done: #102422;
+    --border: #243248;
+    --border-done: #2d8a78;
+    --text: #e6edf6;
+    --text-muted: #91a1b8;
+    --text-arabic: #f2f6fb;
+    --accent: #2f9e86;
+    --accent-soft: rgba(47, 158, 134, 0.15);
+    --accent-hover: #268772;
+    --accent-text: #56c2a8;
+    --gold: #d4b07a;
+    --gold-soft: rgba(212, 176, 122, 0.13);
+    --danger: #e06c75;
+    --danger-soft: rgba(224, 108, 117, 0.13);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+    --radius: 16px;
+    --arabic-size: 1.52rem;
+    --body-size: 0.95rem;
+    --font-bn: "Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Segoe UI", system-ui, sans-serif;
+    --font-ar: "Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif;
+  }
+
+  [data-theme="emerald"] {
+    --bg: #0a1714;
+    --bg-elev: #122621;
+    --bg-card: #0f201c;
+    --bg-card-done: #133128;
+    --border: #214037;
+    --border-done: #38a37f;
+    --text: #e6f2ee;
+    --text-muted: #8faea4;
+    --text-arabic: #f2faf7;
+    --accent: #32a07e;
+    --accent-soft: rgba(50, 160, 126, 0.16);
+    --accent-hover: #27886a;
+    --accent-text: #5fd1ab;
+    --gold: #d7be85;
+    --gold-soft: rgba(215, 190, 133, 0.14);
+  }
+
+  [data-theme="amber"] {
+    --bg: #15120f;
+    --bg-elev: #221c17;
+    --bg-card: #1c1713;
+    --bg-card-done: #242318;
+    --border: #3a3027;
+    --border-done: #a58b4e;
+    --text: #f1eae0;
+    --text-muted: #ad9e8d;
+    --text-arabic: #faf4ea;
+    --accent: #c08a47;
+    --accent-soft: rgba(192, 138, 71, 0.16);
+    --accent-hover: #a87536;
+    --accent-text: #e0b071;
+    --gold: #d9b982;
+    --gold-soft: rgba(217, 185, 130, 0.14);
+  }
+
+  [data-theme="indigo"] {
+    --bg: #101324;
+    --bg-elev: #1a1f38;
+    --bg-card: #151930;
+    --bg-card-done: #182338;
+    --border: #2b3358;
+    --border-done: #5d7bd1;
+    --text: #e8ecf8;
+    --text-muted: #98a2c4;
+    --text-arabic: #f4f6fc;
+    --accent: #687cd8;
+    --accent-soft: rgba(104, 124, 216, 0.16);
+    --accent-hover: #5366c2;
+    --accent-text: #97a9f2;
+    --gold: #d5b687;
+    --gold-soft: rgba(213, 182, 135, 0.14);
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f4ef;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-card-done: #eff7f4;
+    --border: #e3dfd6;
+    --border-done: #2f8f7b;
+    --text: #1c2530;
+    --text-muted: #586575;
+    --text-arabic: #141c24;
+    --accent: #247866;
+    --accent-soft: rgba(36, 120, 102, 0.1);
+    --accent-hover: #1b6152;
+    --accent-text: #1f6b5a;
+    --gold: #9a7033;
+    --gold-soft: rgba(154, 112, 51, 0.11);
+    --danger: #c44a55;
+    --danger-soft: rgba(196, 74, 85, 0.1);
+    --shadow: 0 6px 20px rgba(28, 37, 48, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-bn);
+    line-height: 1.6;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  .app {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px 14px 88px;
+  }
+
+  /* Header */
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 4px 14px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  .brand h1 {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .brand .date-line {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    min-width: 36px;
+    padding: 0 9px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s, transform 0.1s;
+  }
+
+  .icon-btn:hover {
+    border-color: var(--accent);
+  }
+
+  .icon-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 4px;
+    position: sticky;
+    top: 8px;
+    z-index: 20;
+    box-shadow: var(--shadow);
+  }
+
+  .tab-btn {
+    min-width: 0;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    padding: 8px 2px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    line-height: 1.25;
+  }
+
+  .tab-btn .tab-ico {
+    font-size: 1rem;
+    line-height: 1;
+  }
+
+  @media (min-width: 480px) {
+    .tab-btn {
+      flex-direction: row;
+      font-size: 0.88rem;
+      gap: 6px;
+      padding: 9px 6px;
+    }
+  }
+
+  .tab-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .tab-btn:not(.active):hover {
+    background: var(--accent-soft);
+    color: var(--text);
+  }
+
+  /* Progress panel */
+  .progress-panel {
+    margin-top: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+  }
+
+  .progress-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .progress-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .progress-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .badge.gold {
+    background: var(--gold-soft);
+    color: var(--gold);
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--bg);
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-text));
+    transition: width 0.3s ease;
+  }
+
+  /* Filters */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+
+  .filter-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.16s;
+  }
+
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+
+  .reset-link {
+    border: none;
+    background: transparent;
+    color: var(--danger);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 4px 6px;
+    border-radius: 8px;
+  }
+
+  .reset-link:hover {
+    background: var(--danger-soft);
+  }
+
+  /* Section header */
+  .section-heading {
+    margin: 20px 2px 10px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-heading::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* Dua Card */
+  .dua-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 15px 16px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .dua-card.done {
+    background: var(--bg-card-done);
+    border-color: var(--border-done);
+  }
+
+  .dua-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .dua-title-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .dua-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  .dua-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+  }
+
+  .meta-pill {
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+
+  .meta-pill.time {
+    color: var(--gold);
+    border-color: rgba(245, 158, 11, 0.35);
+    background: var(--gold-soft);
+  }
+
+  .meta-pill.done-tag {
+    color: var(--accent);
+    border-color: rgba(16, 185, 129, 0.4);
+    background: var(--accent-soft);
+  }
+
+  .check-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    background: transparent;
+    color: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.18s;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .dua-card.done .check-circle {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+
+  .arabic-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    direction: rtl;
+    text-align: right;
+    font-family: var(--font-ar);
+    font-size: var(--arabic-size);
+    line-height: 2.05;
+    color: var(--text-arabic);
+    word-spacing: 2px;
+  }
+
+  .dua-text-block {
+    margin-top: 10px;
+    font-size: var(--body-size);
+    color: var(--text);
+  }
+
+  .dua-label {
+    font-weight: 700;
+    color: var(--accent-text);
+    margin-right: 4px;
+  }
+
+  .dua-label.gold {
+    color: var(--gold);
+  }
+
+  .dua-note {
+    margin-top: 8px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    background: var(--gold-soft);
+    border-left: 3px solid var(--gold);
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+
+  .dua-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 13px;
+    padding-top: 11px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+
+  .counter-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--text);
+    min-width: 62px;
+    white-space: nowrap;
+  }
+
+  .dua-card.done .count-pill {
+    border-color: var(--border-done);
+    color: var(--accent-text);
+    background: var(--accent-soft);
+  }
+
+  .count-btn {
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: background 0.16s, transform 0.08s;
+    white-space: nowrap;
+  }
+
+  .count-btn:hover {
+    background: var(--accent-hover);
+  }
+
+  .count-btn:active {
+    transform: scale(0.96);
+  }
+
+  .dua-card.done .count-btn {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--border-done);
+  }
+
+  .card-right-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .del-dua-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--danger);
+    padding: 6px 9px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .del-dua-btn:hover {
+    background: var(--danger-soft);
+    border-color: var(--danger);
+  }
+
+  .add-dua-box {
+    margin-top: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 14px;
+  }
+
+  .add-dua-toggle {
+    width: 100%;
+    border: 1px dashed var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    padding: 9px 12px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .add-dua-toggle:hover {
+    background: rgba(47, 158, 134, 0.22);
+  }
+
+  .add-dua-form {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .add-dua-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    .add-dua-row {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .restore-hidden-bar {
+    margin-top: 10px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .mini-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mini-btn:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  .done-toggle-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    padding: 7px 12px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .dua-card.done .done-toggle-btn {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Tasbih View */
+  .tasbih-wrap {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+  }
+
+  .preset-scroll {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+
+  .preset-chip {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.16s;
+  }
+
+  .preset-chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .preset-del {
+    color: var(--danger);
+    font-weight: 700;
+    padding-left: 4px;
+    font-size: 0.9rem;
+  }
+
+  .custom-add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .text-input {
+    flex: 1;
+    min-width: 150px;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.88rem;
+  }
+
+  .text-input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+
+  .btn-primary {
+    border: none;
+    background: var(--accent);
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    border: 1px solid var(--border);
+    background: var(--bg-elev);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .tasbih-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 22px 16px;
+  }
+
+  .tasbih-current-name {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .tasbih-current-arabic {
+    font-family: var(--font-ar);
+    font-size: 1.75rem;
+    direction: rtl;
+    margin: 6px 0 4px;
+    color: var(--text-arabic);
+    line-height: 1.8;
+  }
+
+  .ring-btn {
+    position: relative;
+    width: 210px;
+    height: 210px;
+    margin: 14px 0;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: transform 0.08s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-btn:active {
+    transform: scale(0.95);
+  }
+
+  .ring-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+
+  .ring-bg {
+    fill: var(--bg);
+    stroke: var(--border);
+    stroke-width: 10;
+  }
+
+  .ring-fg {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.18s ease;
+  }
+
+  .ring-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    pointer-events: none;
+  }
+
+  .ring-count {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--text);
+  }
+
+  .ring-sub {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .ring-hint {
+    font-size: 0.72rem;
+    color: var(--accent);
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .tasbih-stats {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 4px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .tasbih-stats strong {
+    color: var(--text);
+  }
+
+  .tasbih-controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .target-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+
+  .toggle-pill {
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text-muted);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .toggle-pill.on {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* History View */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  @media (min-width: 560px) {
+    .kpi-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 13px 14px;
+    text-align: center;
+  }
+
+  .kpi-val {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.2;
+  }
+
+  .kpi-val.gold {
+    color: var(--gold);
+  }
+
+  .kpi-lbl {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.16s;
+  }
+
+  .history-row:hover {
+    border-color: var(--accent);
+  }
+
+  .history-date {
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .history-bars {
+    display: flex;
+    gap: 12px;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .history-detail {
+    margin-top: 10px;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 34px 16px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    background: var(--bg-card);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    margin-top: 12px;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 22px;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--bg-elev);
+    color: var(--text);
+    border: 1px solid var(--accent);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 60;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.72);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    z-index: 50;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 380px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal h3 {
+    margin: 0 0 8px;
+    font-size: 1.05rem;
+  }
+
+  .modal p {
+    margin: 0 0 18px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .btn-danger {
+    border: none;
+    background: var(--danger);
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+
+  .tab-ico svg {
+    width: 19px;
+    height: 19px;
+    display: block;
+  }
+
+  .edit-dua-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--accent-text);
+    padding: 6px 9px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  .edit-dua-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  .modal-lg {
+    max-width: 460px;
+    max-height: 88vh;
+    overflow-y: auto;
+  }
+
+  .setting-group {
+    margin-bottom: 16px;
+  }
+
+  .setting-label {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .theme-swatch {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 10px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .theme-swatch.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+
+  .swatch-dot {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 2px solid rgba(255,255,255,0.25);
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  textarea.text-input {
+    min-height: 68px;
+    resize: vertical;
+    line-height: 1.5;
+  }
+
+  .modal-actions-spread {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+  }
+
+  .hist-ico {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    vertical-align: middle;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  .footer-note {
+    margin-top: 22px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0c1320">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <h1>মাসনূন দোয়া ও তসবিহ ট্র্যাকার</h1>
+      <div class="date-line" id="dateLine"></div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="fontDownBtn" title="ফন্ট ছোট করুন">A-</button>
+      <button class="icon-btn" id="fontUpBtn" title="ফন্ট বড় করুন">A+</button>
+      <button class="icon-btn" id="settingsBtn" title="থিম ও ফন্ট সেটিংস">🎨</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="morning" role="tab">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v3"/><path d="m4.93 7.93 2.12 2.12"/><path d="m19.07 7.93-2.12 2.12"/><path d="M2 18h20"/><path d="M6 18a6 6 0 0 1 12 0"/><path d="M9 22h6"/></svg></span>
+      <span>সকাল</span>
+    </button>
+    <button class="tab-btn" data-tab="evening" role="tab">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>
+      <span>সন্ধ্যা</span>
+    </button>
+    <button class="tab-btn" data-tab="tasbih" role="tab">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="6"/><circle cx="12" cy="4" r="1.2" fill="currentColor"/><circle cx="17.2" cy="7" r="1.2" fill="currentColor"/><circle cx="6.8" cy="7" r="1.2" fill="currentColor"/><path d="M12 16v5"/><path d="M10 21h4"/></svg></span>
+      <span>তসবিহ</span>
+    </button>
+    <button class="tab-btn" data-tab="history" role="tab">
+      <span class="tab-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-3"/></svg></span>
+      <span>ইতিহাস</span>
+    </button>
+  </nav>
+
+  <!-- Morning / Evening View -->
+  <main id="duaView">
+    <section class="progress-panel">
+      <div class="progress-top">
+        <div class="progress-title" id="progressTitle">আজকের সকালের অগ্রগতি</div>
+        <div class="progress-badges">
+          <span class="badge" id="progressCountBadge">০ / ০ সম্পন্ন</span>
+          <span class="badge gold" id="streakBadge">🔥 টানা ০ দিন</span>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="chip active" data-filter="all">সব</button>
+          <button class="chip" data-filter="pending">বাকি আছে</button>
+          <button class="chip" data-filter="done">সম্পন্ন</button>
+        </div>
+        <button class="reset-link" id="resetPeriodBtn">আজকের এই অংশ রিসেট</button>
+      </div>
+    </section>
+
+    <section class="add-dua-box">
+      <button type="button" class="add-dua-toggle" id="toggleAddDuaBtn">+ নতুন দোয়া যোগ করুন</button>
+      <form class="add-dua-form hidden" id="customDuaForm">
+        <input type="text" class="text-input" id="duaTitleInput" placeholder="দোয়ার নাম (আবশ্যিক)" maxlength="100" required>
+        <input type="text" class="text-input" id="duaArabicInput" placeholder="আরবি টেক্সট (ঐচ্ছিক)" dir="rtl">
+        <input type="text" class="text-input" id="duaPronInput" placeholder="বাংলা উচ্চারণ (ঐচ্ছিক)">
+        <input type="text" class="text-input" id="duaMeaningInput" placeholder="অর্থ বা ফযীলত (ঐচ্ছিক)">
+        <div class="add-dua-row">
+          <input type="number" class="text-input" id="duaTargetInput" min="1" max="1000" value="1" placeholder="কতবার পড়বেন (যেমন: ৩)">
+          <select class="text-input" id="duaPeriodInput">
+            <option value="both">সকাল ও সন্ধ্যা (উভয়)</option>
+            <option value="morning">শুধু সকাল</option>
+            <option value="evening">শুধু সন্ধ্যা</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn-secondary" id="cancelAddDuaBtn">বাতিল</button>
+          <button type="submit" class="btn-primary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="duaList"></div>
+    <div id="restoreHiddenBar" class="restore-hidden-bar hidden"></div>
+
+    <div class="footer-note">
+      সকাল-সন্ধ্যার আমলের অধ্যায় অনেক বিস্তৃত; যে ব্যক্তি সবগুলো আমল করতে পারবে না, সে অন্তত এর মধ্য থেকে ছোট কিছু আমল হলেও নিয়মিত করার চেষ্টা করবে।
+    </div>
+  </main>
+
+  <!-- Tasbih View -->
+  <main id="tasbihView" class="hidden">
+    <div class="tasbih-wrap">
+      <section class="panel">
+        <div class="preset-scroll" id="presetList"></div>
+        <form class="custom-add-row" id="customZikirForm">
+          <input type="text" class="text-input" id="customZikirName" placeholder="নতুন জিকির (যেমন: সুবহানাল্লাহি ওয়া বিহামদিহী)" maxlength="60" required>
+          <input type="text" class="text-input" id="customZikirArabic" placeholder="আরবি (ঐচ্ছিক)" dir="rtl" maxlength="120">
+          <button type="submit" class="btn-primary">+ যোগ করুন</button>
+        </form>
+      </section>
+
+      <section class="panel tasbih-stage">
+        <div class="tasbih-current-name" id="tasbihName"></div>
+        <div class="tasbih-current-arabic" id="tasbihArabic"></div>
+
+        <button class="ring-btn" id="tasbihTapBtn" aria-label="তসবিহ গুনুন">
+          <svg class="ring-svg" viewBox="0 0 210 210">
+            <circle class="ring-bg" cx="105" cy="105" r="92"></circle>
+            <circle class="ring-fg" id="ringProgress" cx="105" cy="105" r="92"></circle>
+          </svg>
+          <div class="ring-inner">
+            <div class="ring-count" id="tasbihCount">০</div>
+            <div class="ring-sub" id="tasbihTargetLabel">টার্গেট: ৩৩</div>
+            <div class="ring-hint">ট্যাপ করুন</div>
+          </div>
+        </button>
+
+        <div class="tasbih-stats">
+          <span>রাউন্ড: <strong id="tasbihRounds">০</strong></span>
+          <span>আজ মোট: <strong id="tasbihTodayTotal">০</strong></span>
+          <span>সর্বমোট: <strong id="tasbihLifetime">০</strong></span>
+        </div>
+
+        <div class="target-row">
+          <span style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">টার্গেট:</span>
+          <button class="chip target-chip active" data-target="33">৩৩</button>
+          <button class="chip target-chip" data-target="34">৩৪</button>
+          <button class="chip target-chip" data-target="100">১০০</button>
+          <button class="chip target-chip" data-target="0">অসীম</button>
+        </div>
+
+        <div class="tasbih-controls-row">
+          <button class="btn-secondary" id="tasbihUndoBtn">− ১ কমান</button>
+          <button class="toggle-pill on" id="vibrateToggle">ভাইব্রেশন: চালু</button>
+          <button class="toggle-pill" id="soundToggle">সাউন্ড: বন্ধ</button>
+          <button class="reset-link" id="tasbihResetBtn">রিসেট</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- History View -->
+  <main id="historyView" class="hidden">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-val gold" id="histStreak">০ দিন</div>
+        <div class="kpi-lbl">টানা আমল (স্ট্রিক)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="histMorningAvg">০%</div>
+        <div class="kpi-lbl">সকালের গড়</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val" id="histEveningAvg">০%</div>
+        <div class="kpi-lbl">সন্ধ্যার গড়</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val gold" id="histTasbihTotal">০</div>
+        <div class="kpi-lbl">সর্বমোট তসবিহ</div>
+      </div>
+    </div>
+
+    <section class="panel" style="margin-top:14px;">
+      <div class="progress-top" style="margin-bottom:4px;">
+        <div class="progress-title">দৈনিক আমলের ইতিহাস</div>
+        <button class="reset-link" id="clearHistoryBtn">সব ইতিহাস মুছুন</button>
+      </div>
+      <div style="font-size:0.8rem;color:var(--text-muted);">কোনো দিনের ওপর ট্যাপ করলে সেই দিনে কী কী বাকি ছিল তা দেখা যাবে।</div>
+      <div class="history-list" id="historyList"></div>
+      <div class="history-detail hidden" id="historyDetail"></div>
+    </section>
+  </main>
+</div>
+
+
+<div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true">
+  <div class="modal modal-lg">
+    <h3>থিম ও ফন্ট সেটিংস</h3>
+    <div class="setting-group">
+      <span class="setting-label">কালার থিম বেছে নিন</span>
+      <div class="theme-grid" id="themeGrid">
+        <button type="button" class="theme-swatch" data-set-theme="navy">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#0c1320 50%,#2f9e86 50%);"></span>
+          <span>নেভি টিল</span>
+        </button>
+        <button type="button" class="theme-swatch" data-set-theme="emerald">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#0a1714 50%,#32a07e 50%);"></span>
+          <span>এমারেল্ড নাইট</span>
+        </button>
+        <button type="button" class="theme-swatch" data-set-theme="amber">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#15120f 50%,#c08a47 50%);"></span>
+          <span>ওয়ার্ম আম্বার</span>
+        </button>
+        <button type="button" class="theme-swatch" data-set-theme="indigo">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#101324 50%,#687cd8 50%);"></span>
+          <span>মিডনাইট ইন্ডিগো</span>
+        </button>
+        <button type="button" class="theme-swatch" data-set-theme="light">
+          <span class="swatch-dot" style="background:linear-gradient(135deg,#f6f4ef 50%,#247866 50%);border-color:rgba(0,0,0,0.2);"></span>
+          <span>উষ্ণ লাইট</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label" for="fontBnSelect">বাংলা ফন্ট</label>
+      <select class="text-input" id="fontBnSelect" style="width:100%;">
+        <option value="hind">Hind Siliguri (মডার্ন ও স্পষ্ট)</option>
+        <option value="noto">Noto Sans Bengali (পরিষ্কার ও সাধারণ)</option>
+        <option value="tiro">Tiro Bangla (ক্লাসিক ছাপার ফন্ট)</option>
+      </select>
+    </div>
+
+    <div class="setting-group">
+      <label class="setting-label" for="fontArSelect">আরবি ফন্ট</label>
+      <select class="text-input" id="fontArSelect" style="width:100%;">
+        <option value="amiri">Amiri (ক্লাসিক কুরআনিক স্টাইল)</option>
+        <option value="scheherazade">Scheherazade New (হরকত অতি স্পষ্ট)</option>
+        <option value="naskh">Noto Naskh Arabic (আধুনিক ও গোছানো)</option>
+      </select>
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-top:5px;">ইন্টারনেট না থাকলে স্বয়ংক্রিয়ভাবে ফোনের স্পষ্ট ডিফল্ট ফন্ট ব্যবহার হবে।</div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="btn-primary" id="closeSettingsBtn">বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="editDuaModal" role="dialog" aria-modal="true">
+  <div class="modal modal-lg">
+    <h3 id="editDuaModalTitle">দোয়া এডিট করুন</h3>
+    <form id="editDuaForm" style="display:grid;gap:9px;margin-top:10px;">
+      <div>
+        <label class="field-label" for="editTitle">দোয়ার নাম</label>
+        <input type="text" class="text-input" id="editTitle" style="width:100%;" required>
+      </div>
+      <div class="add-dua-row">
+        <div>
+          <label class="field-label" for="editTarget">পড়ার সংখ্যা</label>
+          <input type="number" class="text-input" id="editTarget" style="width:100%;" min="1" max="1000" required>
+        </div>
+        <div>
+          <label class="field-label" for="editPeriod">সময়</label>
+          <select class="text-input" id="editPeriod" style="width:100%;">
+            <option value="both">সকাল ও সন্ধ্যা (উভয়)</option>
+            <option value="morning">শুধু সকাল</option>
+            <option value="evening">শুধু সন্ধ্যা</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="editArabic">আরবি টেক্সট (সকাল / মূল)</label>
+        <textarea class="text-input" id="editArabic" style="width:100%;" dir="rtl"></textarea>
+      </div>
+      <div id="editArabicEveningWrap">
+        <label class="field-label" for="editArabicEvening">আরবি টেক্সট — সন্ধ্যায় পরিবর্তন (ঐচ্ছিক)</label>
+        <textarea class="text-input" id="editArabicEvening" style="width:100%;" dir="rtl"></textarea>
+      </div>
+      <div>
+        <label class="field-label" for="editPron">বাংলা উচ্চারণ</label>
+        <textarea class="text-input" id="editPron" style="width:100%;"></textarea>
+      </div>
+      <div>
+        <label class="field-label" for="editMeaning">বাংলা অর্থ</label>
+        <textarea class="text-input" id="editMeaning" style="width:100%;"></textarea>
+      </div>
+      <div>
+        <label class="field-label" for="editFazilat">ফযীলত</label>
+        <textarea class="text-input" id="editFazilat" style="width:100%;"></textarea>
+      </div>
+      <div>
+        <label class="field-label" for="editNote">নোট (ঐচ্ছিক)</label>
+        <input type="text" class="text-input" id="editNote" style="width:100%;">
+      </div>
+      <div class="modal-actions-spread">
+        <button type="button" class="reset-link hidden" id="restoreDefaultDuaBtn">↺ মূল লেখায় ফিরুন</button>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button type="button" class="btn-secondary" id="cancelEditDuaBtn">বাতিল</button>
+          <button type="submit" class="btn-primary">সংরক্ষণ করুন</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 id="modalTitle">নিশ্চিত করুন</h3>
+    <p id="modalMessage"></p>
+    <div class="modal-actions">
+      <button class="btn-secondary" id="modalCancelBtn">বাতিল</button>
+      <button class="btn-danger" id="modalConfirmBtn">হ্যাঁ, মুছুন</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'masnun_dua_tasbih_v1';
+
+  const bnDigits = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+  const toBn = (n) => String(n).replace(/\d/g, d => bnDigits[d]);
+
+  function getTodayKey() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatBnDate(key) {
+    const parts = key.split('-').map(Number);
+    const d = new Date(parts[0], parts[1] - 1, parts[2]);
+    const months = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    const days = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+    return `${days[d.getDay()]}, ${toBn(d.getDate())} ${months[d.getMonth()]} ${toBn(d.getFullYear())}`;
+  }
+
+  const SECTIONS = [
+    { id: 'main', title: '১. প্রধান মাসনূন দোয়া' },
+    { id: 'niamah', title: '২. নেআমত, সুস্থতা ও হেফাযতের দোয়া' },
+    { id: 'surah', title: '৩. সূরা, তাসবীহ ও অন্যান্য আমল' },
+    { id: 'custom', title: '৪. আপনার যোগ করা দোয়া' }
+  ];
+
+  const DUAS = [
+    // Section 1
+    {
+      id: 'sayyidul_istighfar',
+      section: 'main',
+      periods: ['morning', 'evening'],
+      title: 'সায়্যিদুল ইস্তেগফার',
+      freqLabel: 'দিনে ১ বার ও রাতে ১ বার',
+      target: 1,
+      arabic: 'اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ',
+      pron: 'আল্লা-হুম্মা আনতা রব্বী লা ইলা-হা ইল্লা আনতা খলাক্বতানী ওয়া আনা ‘আব্দুকা, ওয়া আনা ‘আলা আহদিকা ওয়া ওয়া‘দিকা মাস্তাত্বা‘তু। আ‘উযু বিকা মিন শাররি মা সানা‘তু, আবূউ লাকা বিনি‘মাতিকা ‘আলাইয়্যা, ওয়া আবূউ বিযাম্বী। ফাগফির লী, ফাইন্নাহু লা ইয়াগফিরুয যুনূবা ইল্লা আনতা।',
+      fazilat: 'ঐ দিন বা রাতে মৃত্যু হলে জান্নাত লাভ হয়।'
+    },
+    {
+      id: 'bika_asbahna',
+      section: 'main',
+      periods: ['morning', 'evening'],
+      title: 'আল্লাহর অনুগ্রহে সকাল-সন্ধ্যা শুরু করার দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যায় ১ বার',
+      target: 1,
+      arabic: 'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ',
+      arabicEvening: 'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ',
+      pron: 'আল্লা-হুম্মা বিকা আসবাহনা ওয়াবিকা আমসাইনা ওয়াবিকা নাহ্ইয়া, ওয়াবিকা নামূতু ওয়া ইলাইকান নুশূর।',
+      pronEvening: 'আল্লা-হুম্মা বিকা আমসাইনা ওয়াবিকা আসবাহনা ওয়াবিকা নাহ্ইয়া ওয়াবিকা নামূতু ওয়া ইলাইকাল মাসীর।',
+      meaning: '“হে আল্লাহ! আমরা আপনার জন্য সকালে উপনীত হয়েছি এবং আপনারই জন্য আমরা বিকালে উপনীত হয়েছি। আর আপনার দ্বারা আমরা জীবিত থাকি, আপনার দ্বারাই আমরা মারা যাব, আর আপনার দিকেই উত্থিত হব।”',
+      meaningEvening: '“হে আল্লাহ! আমরা আপনার জন্য বিকালে উপনীত হয়েছি এবং আপনারই জন্য আমরা সকালে উপনীত হয়েছি। আর আপনার দ্বারা আমরা জীবিত থাকি, আপনার দ্বারাই আমরা মারা যাব, আর আপনার দিকেই প্রত্যাবর্তিত হব।”'
+    },
+    {
+      id: 'asbahna_walmulku',
+      section: 'main',
+      periods: ['morning', 'evening'],
+      title: 'দিন ও রাতের কল্যাণ, বরকত এবং অকল্যাণ থেকে আশ্রয়ের দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যায় ১ বার',
+      target: 1,
+      arabic: 'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ',
+      arabicEvening: 'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا',
+      pron: 'আসবাহনা ওয়া আসবাহাল মুলকু লিল্লাহি রাব্বিল আলামীন। আল্লাহুম্মা ইন্নী আসআলুকা খাইরা হাযাল ইয়াওমি—ফাতহাহু, ওয়া নাসরাহু, ওয়া নূরাহু, ওয়া বারাকাতাহু, ওয়া হুদাহু; ওয়া আউযু বিকা মিন শাররি মা ফীহি ওয়া শাররি মা বা‘দাহু।',
+      meaning: '“আমরা সকালে উপনীত হয়েছি, আর সমগ্র রাজত্বও সকালে উপনীত হয়েছে সৃষ্টিকুলের রব আল্লাহর জন্য। হে আল্লাহ! আমি আপনার কাছে এই দিনের সমস্ত কল্যাণ চাচ্ছি—এর বিজয়, সাহায্য, নূর, বরকত ও হিদায়াত। আর আমি আপনার কাছে আশ্রয় চাই এই দিনের এবং এর পরের যাবতীয় অকল্যাণ থেকে।”',
+      noteEvening: 'সন্ধ্যায় ‘আসবাহনা ওয়া আসবাহাল মুলকু’-এর স্থলে أَمْسَيْنَا وَأَمْسَى الْمُلْكُ এবং ‘হাযাল ইয়াওমি’-এর স্থলে هَذِهِ اللَّيْلَةِ পড়তে হবে।'
+    },
+    {
+      id: 'bismillah_la_yadurru',
+      section: 'main',
+      periods: ['morning', 'evening'],
+      title: 'সর্বপ্রকার ক্ষতি থেকে নিরাপত্তার দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যায় ৩ বার',
+      target: 3,
+      arabic: 'بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ',
+      pron: 'বিসমিল্লা-হিল্লাযী লা-ইয়াদুররু মাআ ইসমিহী শাইউন ফিল আরদ্বি ওয়ালা ফিস সামা-য়ি ওয়াহুয়াস সামীউল আলীম।',
+      meaning: '“মহান আল্লাহর নামে শুরু করছি, যাঁর নামের সাথে আসমান ও যমীনের কোনো কিছুই ক্ষতি করতে পারে না। আর তিনি সর্বশ্রোতা, মহাজ্ঞানী।”',
+      fazilat: 'আসমান ও যমীনের কোনো কিছুই তার ক্ষতি করতে পারবে না।'
+    },
+    {
+      id: 'auzu_bikalimatillah',
+      section: 'main',
+      periods: ['evening'],
+      title: 'সৃষ্টির অনিষ্ট ও বিষধর প্রাণী থেকে আশ্রয়ের দোয়া',
+      freqLabel: 'বিকালে/সন্ধ্যায় ৩ বার',
+      target: 3,
+      arabic: 'أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ',
+      pron: 'আ‘উযু বিকালিমা-তিল্লা-হিত তা-ম্মাতি মিন শাররি মা খালাক্ব।',
+      meaning: '“আল্লাহর পরিপূর্ণ কালেমাসমূহের উসীলায় আমি তাঁর নিকট তাঁর সৃষ্টির ক্ষতি থেকে আশ্রয় চাই।”',
+      fazilat: 'বিকালে ৩ বার পড়লে সে রাতে কোনো বিষধর প্রাণী বা সৃষ্টির অনিষ্ট ক্ষতি করতে পারবে না।'
+    },
+    {
+      id: 'hasbiyallah',
+      section: 'main',
+      periods: ['morning', 'evening'],
+      title: 'দুশ্চিন্তা ও বালা-মুসীবত থেকে মুক্তির দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যায় ৭ বার',
+      target: 7,
+      arabic: 'حَسْبِيَ اللَّهُ لَا إِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ',
+      pron: 'হাসবিয়াল্লাহু লা ইলাহা ইল্লা হুয়া, আলাইহি তাওয়াক্কালতু ওয়া হুয়া রাব্বুল আরশিল আযীম।',
+      meaning: '“আল্লাহই আমার জন্য যথেষ্ট; তিনি ব্যতীত আর কোনো মা‘বুদ নেই। আমি তাঁরই ওপর ভরসা করলাম এবং তিনি সুমহান আরশের মালিক।”',
+      fazilat: 'দুনিয়া ও আখিরাতের সমস্ত পেরেশানির জন্য আল্লাহ তাআলাই যথেষ্ট ও সমাধানকারী হয়ে যান।'
+    },
+    {
+      id: 'ajirni_minan_nar',
+      section: 'main',
+      periods: ['morning', 'evening'],
+      title: 'জাহান্নাম থেকে হেফাযতের দোয়া',
+      freqLabel: 'ফজর ও মাগরিবের পর ৭ বার',
+      target: 7,
+      arabic: 'اللَّهُمَّ أَجِرْنِي مِنَ النَّارِ',
+      pron: 'আল্লাহুম্মা আজিরনী মিনান নার।',
+      fazilat: 'ফজর ও মাগরিবের পর ৭ বার করে পাঠ করলে আল্লাহ তাআলা জাহান্নাম থেকে হেফাযত করবেন।'
+    },
+
+    // Section 2
+    {
+      id: 'ma_asbaha_bi',
+      section: 'niamah',
+      periods: ['morning', 'evening'],
+      title: 'নেআমতের শুকরিয়া আদায়ের দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যায় ১ বার',
+      target: 1,
+      arabic: 'اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ',
+      arabicEvening: 'اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ',
+      meaning: '“হে আল্লাহ! যে নি‘আমত আমার সাথে সকালে উপনীত হয়েছে, অথবা আপনার সৃষ্টির অন্য কারও সাথে; এসব নি‘আমত কেবল আপনার নিকট থেকেই, আপনার কোনো শরীক নেই। সুতরাং সকল প্রশংসা আপনারই। আর সকল কৃতজ্ঞতা আপনারই প্রাপ্য।”',
+      noteEvening: 'সন্ধ্যায় مَا أَصْبَحَ بِي-এর স্থলে مَا أَمْسَى بِي পড়বেন।',
+      fazilat: 'সকালে পড়লে সারাদিনের এবং রাতে পড়লে সারারাতের শুকরিয়া আদায় হয়ে যায়।'
+    },
+    {
+      id: 'niamah_afiyah_sitr',
+      section: 'niamah',
+      periods: ['morning', 'evening'],
+      title: 'নেআমত, আফিয়ত ও গোপনীয়তা পূর্ণ করার দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যায় ৩ বার',
+      target: 3,
+      arabic: 'اللَّهُمَّ إِنِّي أَصْبَحْتُ مِنْكَ فِي نِعْمَةٍ وَعَافِيَةٍ وَسِتْرٍ فَأَتِمَّ نِعْمَتَكَ عَلَيَّ وَعَافِيَتَكَ وَسِتْرَكَ فِي الدُّنْيَا وَالْآخِرَةِ',
+      arabicEvening: 'اللَّهُمَّ إِنِّي أَمْسَيْتُ مِنْكَ فِي نِعْمَةٍ وَعَافِيَةٍ وَسِتْرٍ فَأَتِمَّ نِعْمَتَكَ عَلَيَّ وَعَافِيَتَكَ وَسِتْرَكَ فِي الدُّنْيَا وَالْآخِرَةِ',
+      meaning: '“হে আল্লাহ! আপনার অনুগ্রহে আমি নেআমত, আফিয়ত (নিরাপত্তা ও সুখ-শান্তি) এবং গোপনীয়তার মাঝে সকালে উপনীত হয়েছি। অতএব আপনি আমার ওপর আপনার নেআমত, আফিয়ত ও গোপনীয়তা দুনিয়া ও আখিরাতে পরিপূর্ণ করে দিন।”',
+      noteEvening: 'সন্ধ্যায় أَصْبَحْتُ-এর পরিবর্তে أَمْسَيْتُ পড়তে হয়।'
+    },
+    {
+      id: 'afini_fi_badani',
+      section: 'niamah',
+      periods: ['morning', 'evening'],
+      title: 'সুস্থতা ও কুফর-দারিদ্র্য-কবরের আযাব থেকে আশ্রয়ের দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যা',
+      target: 1,
+      arabic: 'اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ',
+      pron: 'আল্লাহুম্মা আফিনী ফী বাদানী, আল্লাহুম্মা আফিনী ফী সাম‘ঈ, আল্লাহুম্মা আফিনী ফী বাসারী, লা ইলাহা ইল্লা আনতা। আল্লাহুম্মা ইন্নী আ‘উযু বিকা মিনাল কুফরি ওয়াল ফাক্বরি, আল্লাহুম্মা ইন্নী আ‘উযু বিকা মিন আযাবিল ক্বাবরি, লা ইলাহা ইল্লা আনতা।'
+    },
+    {
+      id: 'afiyah_four_sides',
+      section: 'niamah',
+      periods: ['morning', 'evening'],
+      title: 'চতুর্দিক থেকে নিরাপত্তা ও আফিয়তের দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যা',
+      target: 1,
+      pron: 'আল্লাহুম্মা আসআলুকাল আ‘ফিয়াতা ফিদ্ দুনইয়া ওয়াল আখিরাহ, আল্লাহুম্মা ইন্নী আসআলুকাল আ‘ফওয়া ওয়াল আ‘ফিয়াতা ফী দ্বীনী ওয়া দুনইয়ায়া ওয়া আহলী ওয়া মালী, আল্লাহুম্মাস্তুর আ‘ওরাতী ওয়া আমিন রাওআ‘তী। আল্লাহুম্মাহফিযনী মিম বাইনি ইয়াদাইয়্যা ওয়া মিন খালফী ওয়া আইঁ ইয়ামীনী ওয়া আ‘ন শিমালী, ওয়া মিন ফাওক্বী, ওয়া আউযু বিআযামাতিকা আন উগতালা মিন তাহতী।'
+    },
+    {
+      id: 'hammi_wal_hazan',
+      section: 'niamah',
+      periods: ['morning', 'evening'],
+      title: 'ঋণ, দুশ্চিন্তা ও অলসতা থেকে মুক্তির দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যা',
+      target: 1,
+      arabic: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْبُخْلِ وَالْجُبْنِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ',
+      pron: 'আল্লাহুম্মা ইন্নী আউযু বিকা মিনাল হাম্মি ওয়াল হুযনি, ওয়া আউযু বিকা মিনাল আ‘জযি ওয়াল কাসালি, ওয়া আউযু বিকা মিনাল বুখলি ওয়াল জুবনি, ওয়া আউযু বিকা মিন গালাবাতিদ্ দাইনি ওয়া ক্বাহরির রিজাল।',
+      meaning: '“হে আল্লাহ! আমি আপনার নিকট আশ্রয় চাই দুঃখ-কষ্ট থেকে, অক্ষমতা ও অলসতা থেকে, কৃপণতা ও ভীরুতা থেকে এবং ঋণের আধিক্য ও মানুষের জোরজবরদস্তি থেকে।”'
+    },
+    {
+      id: 'bismillah_ala_dini',
+      section: 'niamah',
+      periods: ['morning', 'evening'],
+      title: 'জান-মাল, দ্বীন-ঈমান ও পরিবারের হেফাযতের দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যায় ১ বার',
+      target: 1,
+      arabic: 'بِسْمِ اللَّهِ عَلَى دِينِي وَنَفْسِي وَوَلَدِي وَأَهْلِي وَمَالِي',
+      pron: 'বিসমিল্লাহি আলা দ্বীনী ওয়া নাফসী ওয়া ওয়ালাদী ওয়া আহলী ওয়া মালী।'
+    },
+    {
+      id: 'ushhiduka',
+      section: 'niamah',
+      periods: ['morning', 'evening'],
+      title: 'তাওহীদ ও রিসালাতের সাক্ষ্যের দোয়া',
+      freqLabel: 'সকাল ও সন্ধ্যায় ৪ বার',
+      target: 4,
+      pron: 'আল্লাহুম্মা ইন্নী আসবাহতু উশহিদুকা ওয়া উশহিদু হামালাতা আরশিকা ওয়া মালাইকাতিকা ওয়া জামীআ‘ খালক্বিকা আন্নাকা আনতাল্লাহু লা ইলাহা ইল্লা আনতা ওয়াহদাকা লা শারীকা লাকা ওয়া আন্না মুহাম্মাদান আবদুকা ওয়া রাসূলুকা।',
+      pronEvening: 'আল্লাহুম্মা ইন্নী আমসাইতু উশহিদুকা ওয়া উশহিদু হামালাতা আরশিকা ওয়া মালাইকাতিকা ওয়া জামীআ‘ খালক্বিকা আন্নাকা আনতাল্লাহু লা ইলাহা ইল্লা আনতা ওয়াহদাকা লা শারীকা লাকা ওয়া আন্না মুহাম্মাদান আবদুকা ওয়া রাসূলুকা।',
+      noteEvening: 'সন্ধ্যায় আসবাহতু-এর স্থলে আমসাইতু পড়তে হবে।'
+    },
+    {
+      id: 'ilman_nafian',
+      section: 'niamah',
+      periods: ['morning'],
+      title: 'উপকারী ইলম, হালাল রিযিক ও কবুল আমলের দোয়া',
+      freqLabel: 'শুধু সকালবেলা ১ বার',
+      target: 1,
+      arabic: 'اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْماً نَافِعاً، وَرِزْقاً طَيِّباً، وَعَمَلاً مُتَقَبَّلاً',
+      pron: 'আল্লা-হুম্মা ইন্নী আসআলুকা ইলমান নাফে‘আন ওয়া রিযক্বান তাইয়্যেবান ওয়া ‘আমালান মুতাক্বাব্বালান।',
+      meaning: '“হে আল্লাহ! আমি আপনার নিকট উপকারী জ্ঞান, পবিত্র রিযিক এবং কবুলযোগ্য আমল প্রার্থনা করি।”'
+    },
+
+    // Section 3
+    {
+      id: 'three_quls',
+      section: 'surah',
+      periods: ['morning', 'evening'],
+      title: 'সূরা ইখলাস, ফালাক ও নাস',
+      freqLabel: 'সকাল-সন্ধ্যা ৩ বার করে',
+      target: 3,
+      fazilat: 'সর্বপ্রকার অনিষ্ট থেকে হেফাযতের জন্য পাঠ করা।'
+    },
+    {
+      id: 'surah_hashr',
+      section: 'surah',
+      periods: ['morning', 'evening'],
+      title: 'সূরা হাশরের শেষ ৩ আয়াত',
+      freqLabel: 'সকাল ও সন্ধ্যায় ১ বার',
+      target: 1,
+      arabic: 'أَعُوذُ بِاللَّهِ السَّمِيعِ الْعَلِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ — هُوَ اللَّهُ الَّذِي لَا إِلَهَ إِلَّا هُوَ...',
+      note: 'শুরুতে أَعُوذُ بِاللَّهِ السَّمِيعِ الْعَلِيمِ مِنَ الشَّيْطَانِ الرَّجِيمِ (সকালে ৩ বার) পড়ে সূরা হাশরের শেষ তিন আয়াত পাঠ করবেন।',
+      fazilat: 'সকাল থেকে সন্ধ্যা (বা সন্ধ্যা থেকে সকাল) পর্যন্ত ৭০ হাজার ফেরেশতা রহমত ও মাগফিরাতের দোয়া করতে থাকে এবং এ সময়ে মৃত্যুবরণ করলে শহীদী মর্যাদা পাওয়া যায়।'
+    },
+    {
+      id: 'adada_khalqihi',
+      section: 'surah',
+      periods: ['morning'],
+      title: 'অগণিত সওয়াবের তাসবীহ',
+      freqLabel: 'সকালে ৩ বার',
+      target: 3,
+      arabic: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ',
+      pron: 'সুবহা-নাল্লা-হি ওয়া বিহামদিহী ‘আদাদা খালক্বিহী, ওয়া রিদা নাফসিহী, ওয়া যিনাতা ‘আরশিহী, ওয়া মিদা-দা কালিমা-তিহী।',
+      meaning: '“আমি আল্লাহর প্রশংসাসহ পবিত্রতা ও মহিমা ঘোষণা করছি—তাঁর সৃষ্ট বস্তুসমূহের সংখ্যার সমান, তাঁর নিজের সন্তোষের সমান, তাঁর আরশের ওজনের সমান ও তাঁর বাণীসমূহ লেখার কালি পরিমাণ।”'
+    },
+    {
+      id: 'kalima_tawhid',
+      section: 'surah',
+      periods: ['morning', 'evening'],
+      title: 'তাওহীদের কালেমা',
+      freqLabel: 'সকাল-সন্ধ্যা ১০ বার (বা ১ বার)',
+      target: 10,
+      arabic: 'لَا إِلَهَ إِلَّا اللَّهُ، وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ',
+      note: 'বিশেষ করে ফজরের নামাজের পর কারো সাথে কথা বলার আগেই এর সাথে يُحْيِي وَيُمِيتُ যোগ করে ১০ বার পাঠ করলে ১০টি নেকি লেখা হয়, ১০টি গুনাহ মাফ হয়, ১০টি মর্যাদা বাড়ে এবং সারাদিন শয়তান ও অনিষ্ট থেকে নিরাপদ থাকা যায়।'
+    },
+    {
+      id: 'disease_tasbih',
+      section: 'surah',
+      periods: ['morning', 'evening'],
+      title: 'দুরারোগ্য ব্যাধি থেকে হেফাযতের তাসবীহ',
+      freqLabel: 'সকাল-সন্ধ্যা ৩ বার',
+      target: 3,
+      arabic: 'سُبْحَانَ اللَّهِ الْعَظِيمِ وَبِحَمْدِهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+      fazilat: 'অন্ধত্ব, পাগলামি, কুষ্ঠরোগ ও প্যারালাইসিস থেকে হেফাযতের জন্য।'
+    },
+    {
+      id: 'la_hawla',
+      section: 'surah',
+      periods: ['morning', 'evening'],
+      title: 'লা-হাওলা ওয়ালা কুওয়াতা ইল্লা বিল্লাহ',
+      freqLabel: 'সকাল-সন্ধ্যা ৭ বার',
+      target: 7,
+      arabic: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ',
+      fazilat: 'এটি পাঠ করলে ৭০টি অসুবিধা দূর হয়, যার সর্বনিম্নটি হলো আর্থিক দৈন্য বা অভাব-অনটন।'
+    },
+    {
+      id: 'daily_istighfar',
+      section: 'surah',
+      periods: ['morning', 'evening'],
+      title: 'দৈনিক ইস্তেগফার',
+      freqLabel: 'দৈনিক ১০০ বার',
+      target: 100,
+      arabic: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ',
+      pron: 'আস্তাগফিরুল্লাহ ওয়া আতূবু ইলাইহি।',
+      meaning: '“আমি আল্লাহর কাছে ক্ষমা প্রার্থনা করছি এবং তাঁর নিকটই তাওবা করছি।”'
+    },
+    {
+      id: 'durood_sharif',
+      section: 'surah',
+      periods: ['morning', 'evening'],
+      title: 'দরূদ শরীফ',
+      freqLabel: 'সকাল-সন্ধ্যা ১০ বার',
+      target: 10,
+      arabic: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ'
+    },
+    {
+      id: 'durood_tunjina',
+      section: 'surah',
+      periods: ['morning', 'evening'],
+      title: 'দরূদে তুনাজ্জীনা ও সূরা ইউনুসের ৮১–৮২ নং আয়াত',
+      freqLabel: 'সকাল-সন্ধ্যা ৩ বার করে',
+      target: 3,
+      fazilat: 'কঠিন বিপদ ও অনিষ্ট থেকে নিরাপত্তার জন্য পাঠ করা।'
+    }
+  ];
+
+  const DEFAULT_PRESETS = [
+    { id: 'subhanallah', name: 'সুবহানাল্লাহ', arabic: 'سُبْحَانَ اللَّهِ' },
+    { id: 'alhamdulillah', name: 'আলহামদুলিল্লাহ', arabic: 'الْحَمْدُ لِلَّهِ' },
+    { id: 'allahuakbar', name: 'আল্লাহু আকবার', arabic: 'اللَّهُ أَكْبَرُ' },
+    { id: 'astaghfirullah', name: 'আস্তাগফিরুল্লাহ', arabic: 'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ' },
+    { id: 'durood', name: 'দরূদ শরীফ', arabic: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ' }
+  ];
+
+  function createDefaultState() {
+    return {
+      theme: 'navy',
+      fontBn: 'hind',
+      fontAr: 'amiri',
+      fontStep: 0,
+      duaOverrides: {},
+      customDuas: [],
+      hiddenDuaIds: [],
+      records: {},
+      tasbih: {
+        activeId: 'subhanallah',
+        target: 33,
+        count: 0,
+        rounds: 0,
+        lifetime: 0,
+        todayDate: getTodayKey(),
+        todayTotal: 0,
+        vibrate: true,
+        sound: false,
+        customPresets: []
+      }
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return createDefaultState();
+      const parsed = JSON.parse(raw);
+      const base = createDefaultState();
+      return {
+        ...base,
+        ...parsed,
+        theme: parsed.theme === 'dark' ? 'navy' : (parsed.theme || 'navy'),
+        fontBn: parsed.fontBn || 'hind',
+        fontAr: parsed.fontAr || 'amiri',
+        duaOverrides: (parsed.duaOverrides && typeof parsed.duaOverrides === 'object') ? parsed.duaOverrides : {},
+        customDuas: Array.isArray(parsed.customDuas) ? parsed.customDuas : [],
+        hiddenDuaIds: Array.isArray(parsed.hiddenDuaIds) ? parsed.hiddenDuaIds : [],
+        records: parsed.records || {},
+        tasbih: { ...base.tasbih, ...(parsed.tasbih || {}) }
+      };
+    } catch (e) {
+      return createDefaultState();
+    }
+  }
+
+  let state = loadState();
+  let activeTab = 'morning';
+  let activeFilter = 'all';
+  let selectedHistoryDate = null;
+  let audioCtx = null;
+  let modalAction = null;
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Ignore storage errors in restricted environments
+    }
+  }
+
+  function ensureDayRecord(dateKey) {
+    if (!state.records[dateKey]) {
+      state.records[dateKey] = { morning: {}, evening: {}, daily: {}, tasbihTotal: 0 };
+    } else {
+      state.records[dateKey].morning = state.records[dateKey].morning || {};
+      state.records[dateKey].evening = state.records[dateKey].evening || {};
+      state.records[dateKey].daily = state.records[dateKey].daily || {};
+      if (typeof state.records[dateKey].tasbihTotal !== 'number') state.records[dateKey].tasbihTotal = 0;
+    }
+    return state.records[dateKey];
+  }
+
+  function getDuaCount(dateKey, period, dua) {
+    const rec = state.records[dateKey];
+    if (!rec) return 0;
+    const bucket = dua.sharedDaily ? rec.daily : rec[period];
+    return bucket && typeof bucket[dua.id] === 'number' ? bucket[dua.id] : 0;
+  }
+
+  function setDuaCount(dateKey, period, dua, val) {
+    const rec = ensureDayRecord(dateKey);
+    const bucket = dua.sharedDaily ? rec.daily : rec[period];
+    const clamped = Math.max(0, val);
+    if (clamped === 0) {
+      delete bucket[dua.id];
+    } else {
+      bucket[dua.id] = clamped;
+    }
+    saveState();
+  }
+
+  function getAllDuas() {
+    const overrides = state.duaOverrides || {};
+    const visibleDefaults = DUAS
+      .filter(d => !(state.hiddenDuaIds || []).includes(d.id))
+      .map(d => {
+        const ov = overrides[d.id];
+        return ov ? { ...d, ...ov, isEdited: true } : d;
+      });
+    return [...visibleDefaults, ...(state.customDuas || [])];
+  }
+
+  function findDuaById(id) {
+    return getAllDuas().find(d => d.id === id);
+  }
+
+  function getPeriodDuas(period) {
+    return getAllDuas().filter(d => d.periods.includes(period));
+  }
+
+  function getPeriodStats(dateKey, period) {
+    const list = getPeriodDuas(period);
+    const done = list.filter(d => getDuaCount(dateKey, period, d) >= d.target).length;
+    return { done, total: list.length, pct: list.length ? Math.round((done / list.length) * 100) : 0 };
+  }
+
+  function hasAnyActivity(dateKey) {
+    const rec = state.records[dateKey];
+    if (!rec) return false;
+    const m = Object.values(rec.morning || {}).some(v => v > 0);
+    const e = Object.values(rec.evening || {}).some(v => v > 0);
+    const d = Object.values(rec.daily || {}).some(v => v > 0);
+    return m || e || d || (rec.tasbihTotal || 0) > 0;
+  }
+
+  function calculateStreak() {
+    let streak = 0;
+    const cursor = new Date();
+    const todayKey = getTodayKey();
+    if (!hasAnyActivity(todayKey)) {
+      cursor.setDate(cursor.getDate() - 1);
+    }
+    for (let i = 0; i < 365; i++) {
+      const y = cursor.getFullYear();
+      const m = String(cursor.getMonth() + 1).padStart(2, '0');
+      const day = String(cursor.getDate()).padStart(2, '0');
+      const k = `${y}-${m}-${day}`;
+      if (hasAnyActivity(k)) {
+        streak++;
+        cursor.setDate(cursor.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function vibrate(ms) {
+    if (state.tasbih.vibrate && navigator.vibrate) {
+      try { navigator.vibrate(ms); } catch (e) {}
+    }
+  }
+
+  function playTone(freq = 520, dur = 0.06) {
+    if (!state.tasbih.sound) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  function openConfirm(title, message, onConfirm) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalMessage').textContent = message;
+    modalAction = onConfirm;
+    document.getElementById('confirmModal').classList.add('open');
+  }
+
+  function closeConfirm() {
+    modalAction = null;
+    document.getElementById('confirmModal').classList.remove('open');
+  }
+
+  const FONT_BN_MAP = {
+    hind: '"Hind Siliguri", "Noto Sans Bengali", "SolaimanLipi", "Segoe UI", system-ui, sans-serif',
+    noto: '"Noto Sans Bengali", "Hind Siliguri", "SolaimanLipi", "Segoe UI", system-ui, sans-serif',
+    tiro: '"Tiro Bangla", "Noto Serif Bengali", Georgia, serif'
+  };
+
+  const FONT_AR_MAP = {
+    amiri: '"Amiri", "Traditional Arabic", "Noto Naskh Arabic", serif',
+    scheherazade: '"Scheherazade New", "Amiri", "Traditional Arabic", serif',
+    naskh: '"Noto Naskh Arabic", "Traditional Arabic", "Amiri", serif'
+  };
+
+  function applyThemeAndFont() {
+    const t = state.theme === 'dark' ? 'navy' : (state.theme || 'navy');
+    document.documentElement.setAttribute('data-theme', t);
+    document.documentElement.style.setProperty('--font-bn', FONT_BN_MAP[state.fontBn] || FONT_BN_MAP.hind);
+    document.documentElement.style.setProperty('--font-ar', FONT_AR_MAP[state.fontAr] || FONT_AR_MAP.amiri);
+    const step = state.fontStep || 0;
+    const arSize = Math.max(1.2, Math.min(2.3, 1.52 + step * 0.16));
+    const bodySize = Math.max(0.84, Math.min(1.25, 0.95 + step * 0.06));
+    document.documentElement.style.setProperty('--arabic-size', arSize.toFixed(2) + 'rem');
+    document.documentElement.style.setProperty('--body-size', bodySize.toFixed(2) + 'rem');
+
+    document.querySelectorAll('.theme-swatch').forEach(sw => {
+      sw.classList.toggle('active', sw.dataset.setTheme === t);
+    });
+    const bnSel = document.getElementById('fontBnSelect');
+    const arSel = document.getElementById('fontArSelect');
+    if (bnSel) bnSel.value = state.fontBn || 'hind';
+    if (arSel) arSel.value = state.fontAr || 'amiri';
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderDuas() {
+    const todayKey = getTodayKey();
+    const period = activeTab === 'evening' ? 'evening' : 'morning';
+    const stats = getPeriodStats(todayKey, period);
+    const streak = calculateStreak();
+
+    document.getElementById('progressTitle').textContent =
+      period === 'morning' ? 'আজকের সকালের অগ্রগতি' : 'আজকের সন্ধ্যার অগ্রগতি';
+    document.getElementById('progressCountBadge').textContent =
+      `${toBn(stats.done)} / ${toBn(stats.total)} সম্পন্ন (${toBn(stats.pct)}%)`;
+    document.getElementById('streakBadge').textContent = `🔥 টানা ${toBn(streak)} দিন`;
+    document.getElementById('progressFill').style.width = `${stats.pct}%`;
+
+    const container = document.getElementById('duaList');
+    const allPeriodDuas = getPeriodDuas(period);
+    const filtered = allPeriodDuas.filter(d => {
+      const done = getDuaCount(todayKey, period, d) >= d.target;
+      if (activeFilter === 'pending') return !done;
+      if (activeFilter === 'done') return done;
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="empty-state">${
+        activeFilter === 'pending'
+          ? 'মাশাআল্লাহ! এই অংশের সবগুলো আমল সম্পন্ন হয়েছে।'
+          : 'এখনো কোনো আমল সম্পন্ন করা হয়নি।'
+      }</div>`;
+      return;
+    }
+
+    let html = '';
+    SECTIONS.forEach(sec => {
+      const items = filtered.filter(d => d.section === sec.id);
+      if (!items.length) return;
+      html += `<div class="section-heading">${escapeHtml(sec.title)}</div>`;
+      items.forEach(d => {
+        const count = getDuaCount(todayKey, period, d);
+        const isDone = count >= d.target;
+        const arabicText = (period === 'evening' && d.arabicEvening) ? d.arabicEvening : d.arabic;
+        const pronText = (period === 'evening' && d.pronEvening) ? d.pronEvening : d.pron;
+        const meaningText = (period === 'evening' && d.meaningEvening) ? d.meaningEvening : d.meaning;
+        const noteText = (period === 'evening' && d.noteEvening) ? d.noteEvening : d.note;
+
+        html += `
+        <article class="dua-card ${isDone ? 'done' : ''}" data-id="${d.id}">
+          <div class="dua-head">
+            <div class="dua-title-wrap">
+              <h3 class="dua-title">${escapeHtml(d.title)}</h3>
+              <div class="dua-meta">
+                <span class="meta-pill time">${escapeHtml(d.freqLabel)}</span>
+                ${d.isEdited ? '<span class="meta-pill">এডিটকৃত</span>' : ''}
+                ${isDone ? '<span class="meta-pill done-tag">✓ সম্পন্ন</span>' : ''}
+              </div>
+            </div>
+            <button class="check-circle" data-action="toggle" data-id="${d.id}" title="${isDone ? 'অসম্পন্ন করুন' : 'সম্পন্ন চিহ্ন দিন'}">${isDone ? '✓' : ''}</button>
+          </div>
+          ${arabicText ? `<div class="arabic-box">${escapeHtml(arabicText)}</div>` : ''}
+          ${pronText ? `<div class="dua-text-block"><span class="dua-label">উচ্চারণ:</span> ${escapeHtml(pronText)}</div>` : ''}
+          ${meaningText ? `<div class="dua-text-block"><span class="dua-label">অর্থ:</span> ${escapeHtml(meaningText)}</div>` : ''}
+          ${d.fazilat ? `<div class="dua-text-block"><span class="dua-label gold">ফযীলত:</span> ${escapeHtml(d.fazilat)}</div>` : ''}
+          ${noteText ? `<div class="dua-note">${escapeHtml(noteText)}</div>` : ''}
+          <div class="dua-actions">
+            <div class="counter-controls">
+              <span class="count-pill">${toBn(count)} / ${toBn(d.target)}</span>
+              <button class="count-btn" data-action="inc" data-id="${d.id}">
+                ${isDone ? '✓ সম্পন্ন' : '+১ গুনুন'}
+              </button>
+              <button class="mini-btn" data-action="dec" data-id="${d.id}" title="১ কমান">−</button>
+              <button class="mini-btn" data-action="reset-card" data-id="${d.id}" title="শূন্য করুন">↺</button>
+            </div>
+            <div class="card-right-actions">
+              <button class="done-toggle-btn" data-action="toggle" data-id="${d.id}">
+                ${isDone ? 'আবার শুরু' : 'সম্পন্ন মার্ক'}
+              </button>
+              <button class="edit-dua-btn" data-action="edit-dua" data-id="${d.id}" title="দোয়া এডিট করুন">✎ এডিট</button>
+              <button class="del-dua-btn" data-action="remove-dua" data-id="${d.id}" title="${d.isCustom ? 'দোয়া মুছুন' : 'তালিকা থেকে সরান'}">
+                🗑 ${d.isCustom ? 'মুছুন' : 'সরান'}
+              </button>
+            </div>
+          </div>
+        </article>`;
+      });
+    });
+
+    container.innerHTML = html;
+
+    const restoreBar = document.getElementById('restoreHiddenBar');
+    const hiddenCount = (state.hiddenDuaIds || []).length;
+    if (hiddenCount > 0) {
+      restoreBar.innerHTML = `আপনার তালিকা থেকে ${toBn(hiddenCount)}টি ডিফল্ট দোয়া সরানো আছে — <button type="button" class="reset-link" style="color:var(--accent-text);" id="restoreAllHiddenBtn">সব ফিরিয়ে আনুন</button>`;
+      restoreBar.classList.remove('hidden');
+      document.getElementById('restoreAllHiddenBtn').addEventListener('click', () => {
+        state.hiddenDuaIds = [];
+        saveState();
+        renderDuas();
+        showToast('সবগুলো ডিফল্ট দোয়া ফিরিয়ে আনা হয়েছে');
+      });
+    } else {
+      restoreBar.classList.add('hidden');
+    }
+  }
+
+  function getAllPresets() {
+    return [...DEFAULT_PRESETS, ...(state.tasbih.customPresets || [])];
+  }
+
+  function syncTasbihDate() {
+    const today = getTodayKey();
+    if (state.tasbih.todayDate !== today) {
+      state.tasbih.todayDate = today;
+      state.tasbih.todayTotal = 0;
+      saveState();
+    }
+  }
+
+  function renderTasbih() {
+    syncTasbihDate();
+    const presets = getAllPresets();
+    let active = presets.find(p => p.id === state.tasbih.activeId);
+    if (!active) {
+      active = presets[0];
+      state.tasbih.activeId = active.id;
+      saveState();
+    }
+
+    const presetList = document.getElementById('presetList');
+    presetList.innerHTML = presets.map(p => {
+      const isCustom = !DEFAULT_PRESETS.some(dp => dp.id === p.id);
+      return `<button class="preset-chip ${p.id === active.id ? 'active' : ''}" data-preset="${escapeHtml(p.id)}">
+        <span>${escapeHtml(p.name)}</span>
+        ${isCustom ? `<span class="preset-del" data-del-preset="${escapeHtml(p.id)}" title="মুছুন">×</span>` : ''}
+      </button>`;
+    }).join('');
+
+    document.getElementById('tasbihName').textContent = active.name;
+    document.getElementById('tasbihArabic').textContent = active.arabic || '';
+    document.getElementById('tasbihCount').textContent = toBn(state.tasbih.count);
+    document.getElementById('tasbihRounds').textContent = toBn(state.tasbih.rounds);
+    document.getElementById('tasbihTodayTotal').textContent = toBn(state.tasbih.todayTotal);
+    document.getElementById('tasbihLifetime').textContent = toBn(state.tasbih.lifetime);
+
+    const target = state.tasbih.target;
+    document.getElementById('tasbihTargetLabel').textContent =
+      target > 0 ? `টার্গেট: ${toBn(target)}` : 'টার্গেট: অসীম';
+
+    const circumference = 2 * Math.PI * 92;
+    const ring = document.getElementById('ringProgress');
+    ring.style.strokeDasharray = circumference;
+    if (target > 0) {
+      const ratio = Math.min(1, (state.tasbih.count % target || (state.tasbih.count > 0 && state.tasbih.count % target === 0 ? target : 0)) / target);
+      ring.style.strokeDashoffset = circumference * (1 - ratio);
+    } else {
+      ring.style.strokeDashoffset = 0;
+    }
+
+    document.querySelectorAll('.target-chip').forEach(ch => {
+      ch.classList.toggle('active', Number(ch.dataset.target) === target);
+    });
+
+    const vibBtn = document.getElementById('vibrateToggle');
+    vibBtn.classList.toggle('on', !!state.tasbih.vibrate);
+    vibBtn.textContent = `ভাইব্রেশন: ${state.tasbih.vibrate ? 'চালু' : 'বন্ধ'}`;
+
+    const sndBtn = document.getElementById('soundToggle');
+    sndBtn.classList.toggle('on', !!state.tasbih.sound);
+    sndBtn.textContent = `সাউন্ড: ${state.tasbih.sound ? 'চালু' : 'বন্ধ'}`;
+  }
+
+  function renderHistory() {
+    const keys = Object.keys(state.records).filter(k => hasAnyActivity(k)).sort().reverse();
+    const streak = calculateStreak();
+    document.getElementById('histStreak').textContent = `${toBn(streak)} দিন`;
+    document.getElementById('histTasbihTotal').textContent = toBn(state.tasbih.lifetime || 0);
+
+    if (keys.length === 0) {
+      document.getElementById('histMorningAvg').textContent = '০%';
+      document.getElementById('histEveningAvg').textContent = '০%';
+      document.getElementById('historyList').innerHTML =
+        '<div class="empty-state">এখনো কোনো আমলের রেকর্ড জমা হয়নি। সকাল, সন্ধ্যা বা তসবিহ ট্যাব থেকে শুরু করুন।</div>';
+      document.getElementById('historyDetail').classList.add('hidden');
+      return;
+    }
+
+    let sumM = 0, sumE = 0;
+    const rowsHtml = keys.map(k => {
+      const m = getPeriodStats(k, 'morning');
+      const e = getPeriodStats(k, 'evening');
+      sumM += m.pct;
+      sumE += e.pct;
+      const tTotal = (state.records[k] && state.records[k].tasbihTotal) || 0;
+      return `<div class="history-row" data-hist-date="${k}">
+        <div class="history-date">${formatBnDate(k)}</div>
+        <div class="history-bars">
+          <span>সকাল ${toBn(m.done)}/${toBn(m.total)}</span>
+          <span>সন্ধ্যা ${toBn(e.done)}/${toBn(e.total)}</span>
+          <span>তসবিহ ${toBn(tTotal)}</span>
+        </div>
+      </div>`;
+    }).join('');
+
+    document.getElementById('histMorningAvg').textContent = `${toBn(Math.round(sumM / keys.length))}%`;
+    document.getElementById('histEveningAvg').textContent = `${toBn(Math.round(sumE / keys.length))}%`;
+    document.getElementById('historyList').innerHTML = rowsHtml;
+
+    const detailEl = document.getElementById('historyDetail');
+    if (selectedHistoryDate && state.records[selectedHistoryDate]) {
+      const k = selectedHistoryDate;
+      const mPending = getPeriodDuas('morning').filter(d => getDuaCount(k, 'morning', d) < d.target);
+      const ePending = getPeriodDuas('evening').filter(d => getDuaCount(k, 'evening', d) < d.target);
+      detailEl.innerHTML = `
+        <div style="font-weight:700;margin-bottom:6px;color:var(--gold);">${formatBnDate(k)} — বিস্তারিত</div>
+        <div style="margin-bottom:6px;"><strong>সকালে বাকি (${toBn(mPending.length)}):</strong> ${
+          mPending.length ? mPending.map(d => escapeHtml(d.title)).join(', ') : 'সব সম্পন্ন!'
+        }</div>
+        <div><strong>সন্ধ্যায় বাকি (${toBn(ePending.length)}):</strong> ${
+          ePending.length ? ePending.map(d => escapeHtml(d.title)).join(', ') : 'সব সম্পন্ন!'
+        }</div>
+      `;
+      detailEl.classList.remove('hidden');
+    } else {
+      detailEl.classList.add('hidden');
+    }
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.tab === tab);
+    });
+    document.getElementById('duaView').classList.toggle('hidden', tab !== 'morning' && tab !== 'evening');
+    document.getElementById('tasbihView').classList.toggle('hidden', tab !== 'tasbih');
+    document.getElementById('historyView').classList.toggle('hidden', tab !== 'history');
+
+    if (tab === 'morning' || tab === 'evening') renderDuas();
+    else if (tab === 'tasbih') renderTasbih();
+    else if (tab === 'history') renderHistory();
+  }
+
+  // Event listeners
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById('settingsBtn').addEventListener('click', () => {
+    applyThemeAndFont();
+    document.getElementById('settingsModal').classList.add('open');
+  });
+
+  document.getElementById('closeSettingsBtn').addEventListener('click', () => {
+    document.getElementById('settingsModal').classList.remove('open');
+  });
+
+  document.getElementById('settingsModal').addEventListener('click', (e) => {
+    if (e.target.id === 'settingsModal') e.currentTarget.classList.remove('open');
+  });
+
+  document.getElementById('themeGrid').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-set-theme]');
+    if (!btn) return;
+    state.theme = btn.dataset.setTheme;
+    saveState();
+    applyThemeAndFont();
+  });
+
+  document.getElementById('fontBnSelect').addEventListener('change', (e) => {
+    state.fontBn = e.target.value;
+    saveState();
+    applyThemeAndFont();
+  });
+
+  document.getElementById('fontArSelect').addEventListener('change', (e) => {
+    state.fontAr = e.target.value;
+    saveState();
+    applyThemeAndFont();
+  });
+
+  // Edit Dua Modal logic
+  let editingDuaId = null;
+  function openEditDuaModal(dua) {
+    editingDuaId = dua.id;
+    document.getElementById('editDuaModalTitle').textContent = dua.isCustom ? 'কাস্টম দোয়া এডিট করুন' : 'ডিফল্ট দোয়া এডিট করুন';
+    document.getElementById('editTitle').value = dua.title || '';
+    document.getElementById('editTarget').value = dua.target || 1;
+    const pVal = (dua.periods.includes('morning') && dua.periods.includes('evening'))
+      ? 'both'
+      : (dua.periods.includes('morning') ? 'morning' : 'evening');
+    document.getElementById('editPeriod').value = pVal;
+    document.getElementById('editArabic').value = dua.arabic || '';
+    document.getElementById('editArabicEvening').value = dua.arabicEvening || '';
+    document.getElementById('editPron').value = dua.pron || '';
+    document.getElementById('editMeaning').value = dua.meaning || '';
+    document.getElementById('editFazilat').value = dua.fazilat || '';
+    document.getElementById('editNote').value = dua.note || '';
+
+    const restoreBtn = document.getElementById('restoreDefaultDuaBtn');
+    const isOverriddenDefault = !dua.isCustom && state.duaOverrides && !!state.duaOverrides[dua.id];
+    restoreBtn.classList.toggle('hidden', !isOverriddenDefault);
+
+    document.getElementById('editDuaModal').classList.add('open');
+  }
+
+  function closeEditDuaModal() {
+    editingDuaId = null;
+    document.getElementById('editDuaModal').classList.remove('open');
+  }
+
+  document.getElementById('cancelEditDuaBtn').addEventListener('click', closeEditDuaModal);
+  document.getElementById('editDuaModal').addEventListener('click', (e) => {
+    if (e.target.id === 'editDuaModal') closeEditDuaModal();
+  });
+
+  document.getElementById('restoreDefaultDuaBtn').addEventListener('click', () => {
+    if (!editingDuaId) return;
+    if (state.duaOverrides && state.duaOverrides[editingDuaId]) {
+      delete state.duaOverrides[editingDuaId];
+      saveState();
+      closeEditDuaModal();
+      renderDuas();
+      showToast('মূল ডিফল্ট লেখা ও সংখ্যা ফিরিয়ে আনা হয়েছে');
+    }
+  });
+
+  document.getElementById('editDuaForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!editingDuaId) return;
+    const dua = findDuaById(editingDuaId);
+    if (!dua) return;
+
+    const title = document.getElementById('editTitle').value.trim();
+    const targetRaw = parseInt(document.getElementById('editTarget').value, 10);
+    const target = Number.isFinite(targetRaw) && targetRaw >= 1 ? Math.min(1000, targetRaw) : 1;
+    const pVal = document.getElementById('editPeriod').value;
+    const periods = pVal === 'morning' ? ['morning'] : (pVal === 'evening' ? ['evening'] : ['morning', 'evening']);
+    const freqLabel = pVal === 'morning'
+      ? `সকালে ${toBn(target)} বার`
+      : (pVal === 'evening' ? `সন্ধ্যায় ${toBn(target)} বার` : `সকাল ও সন্ধ্যায় ${toBn(target)} বার`);
+
+    const patch = {
+      title: title || dua.title,
+      target,
+      periods,
+      freqLabel,
+      arabic: document.getElementById('editArabic').value.trim(),
+      arabicEvening: document.getElementById('editArabicEvening').value.trim(),
+      pron: document.getElementById('editPron').value.trim(),
+      meaning: document.getElementById('editMeaning').value.trim(),
+      fazilat: document.getElementById('editFazilat').value.trim(),
+      note: document.getElementById('editNote').value.trim()
+    };
+
+    if (dua.isCustom) {
+      state.customDuas = (state.customDuas || []).map(x => x.id === dua.id ? { ...x, ...patch } : x);
+    } else {
+      state.duaOverrides = state.duaOverrides || {};
+      state.duaOverrides[dua.id] = patch;
+    }
+    saveState();
+    closeEditDuaModal();
+    renderDuas();
+    showToast('দোয়ার পরিবর্তন সংরক্ষণ করা হয়েছে');
+  });
+
+  document.getElementById('fontUpBtn').addEventListener('click', () => {
+    state.fontStep = Math.min(4, (state.fontStep || 0) + 1);
+    saveState();
+    applyThemeAndFont();
+  });
+
+  document.getElementById('fontDownBtn').addEventListener('click', () => {
+    state.fontStep = Math.max(-2, (state.fontStep || 0) - 1);
+    saveState();
+    applyThemeAndFont();
+  });
+
+  document.querySelectorAll('.filter-group .chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      activeFilter = chip.dataset.filter;
+      document.querySelectorAll('.filter-group .chip').forEach(c => c.classList.toggle('active', c === chip));
+      renderDuas();
+    });
+  });
+
+  document.getElementById('duaList').addEventListener('click', (e) => {
+    const btn = e.target.closest('button[data-action]');
+    if (!btn) return;
+    const id = btn.dataset.id;
+    const action = btn.dataset.action;
+    const dua = findDuaById(id);
+    if (!dua) return;
+    const todayKey = getTodayKey();
+    const period = activeTab === 'evening' ? 'evening' : 'morning';
+    const current = getDuaCount(todayKey, period, dua);
+
+    if (action === 'inc') {
+      const next = current + 1;
+      setDuaCount(todayKey, period, dua, next);
+      vibrate(18);
+      if (next === dua.target) {
+        vibrate([40, 30, 60]);
+        playTone(660, 0.14);
+        showToast(`সম্পন্ন: ${dua.title}`);
+      } else {
+        playTone(440, 0.04);
+      }
+    } else if (action === 'dec') {
+      setDuaCount(todayKey, period, dua, Math.max(0, current - 1));
+    } else if (action === 'reset-card') {
+      setDuaCount(todayKey, period, dua, 0);
+    } else if (action === 'toggle') {
+      const next = current >= dua.target ? 0 : dua.target;
+      setDuaCount(todayKey, period, dua, next);
+      if (next > 0) {
+        vibrate(30);
+        playTone(660, 0.12);
+        showToast(`সম্পন্ন: ${dua.title}`);
+      }
+    } else if (action === 'edit-dua') {
+      openEditDuaModal(dua);
+      return;
+    } else if (action === 'remove-dua') {
+      if (dua.isCustom) {
+        openConfirm(
+          'দোয়াটি মুছে ফেলবেন?',
+          `“${dua.title}” আপনার তালিকা থেকে স্থায়ীভাবে মুছে যাবে।`,
+          () => {
+            state.customDuas = (state.customDuas || []).filter(x => x.id !== dua.id);
+            saveState();
+            renderDuas();
+            showToast('দোয়াটি মুছে ফেলা হয়েছে');
+          }
+        );
+      } else {
+        openConfirm(
+          'দোয়াটি তালিকা থেকে সরাবেন?',
+          `“${dua.title}” তালিকা থেকে লুকানো হবে। পরে চাইলে নিচের “সব ফিরিয়ে আনুন” বাটনে ক্লিক করে ফেরত আনতে পারবেন।`,
+          () => {
+            state.hiddenDuaIds = state.hiddenDuaIds || [];
+            if (!state.hiddenDuaIds.includes(dua.id)) state.hiddenDuaIds.push(dua.id);
+            saveState();
+            renderDuas();
+            showToast('দোয়াটি তালিকা থেকে সরানো হয়েছে');
+          }
+        );
+      }
+      return;
+    }
+    renderDuas();
+  });
+
+  // Custom Dua add form
+  document.getElementById('toggleAddDuaBtn').addEventListener('click', () => {
+    const form = document.getElementById('customDuaForm');
+    form.classList.toggle('hidden');
+    if (!form.classList.contains('hidden')) {
+      const pSel = document.getElementById('duaPeriodInput');
+      pSel.value = activeTab === 'evening' ? 'evening' : (activeTab === 'morning' ? 'morning' : 'both');
+      document.getElementById('duaTitleInput').focus();
+    }
+  });
+
+  document.getElementById('cancelAddDuaBtn').addEventListener('click', () => {
+    document.getElementById('customDuaForm').classList.add('hidden');
+  });
+
+  document.getElementById('customDuaForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const title = document.getElementById('duaTitleInput').value.trim();
+    const arabic = document.getElementById('duaArabicInput').value.trim();
+    const pron = document.getElementById('duaPronInput').value.trim();
+    const meaning = document.getElementById('duaMeaningInput').value.trim();
+    const targetRaw = parseInt(document.getElementById('duaTargetInput').value, 10);
+    const target = Number.isFinite(targetRaw) && targetRaw >= 1 ? Math.min(1000, targetRaw) : 1;
+    const pVal = document.getElementById('duaPeriodInput').value;
+    if (!title) return;
+
+    const periods = pVal === 'morning' ? ['morning'] : (pVal === 'evening' ? ['evening'] : ['morning', 'evening']);
+    const freqLabel = pVal === 'morning'
+      ? `সকালে ${toBn(target)} বার`
+      : (pVal === 'evening' ? `সন্ধ্যায় ${toBn(target)} বার` : `সকাল ও সন্ধ্যায় ${toBn(target)} বার`);
+
+    state.customDuas = state.customDuas || [];
+    state.customDuas.push({
+      id: 'cdua_' + Date.now(),
+      section: 'custom',
+      isCustom: true,
+      periods,
+      title,
+      freqLabel,
+      target,
+      arabic,
+      pron,
+      meaning
+    });
+    saveState();
+    e.target.reset();
+    document.getElementById('duaTargetInput').value = '1';
+    e.target.classList.add('hidden');
+    renderDuas();
+    showToast('নতুন দোয়া যোগ করা হয়েছে');
+  });
+
+  document.getElementById('resetPeriodBtn').addEventListener('click', () => {
+    const period = activeTab === 'evening' ? 'evening' : 'morning';
+    const label = period === 'morning' ? 'সকালের' : 'সন্ধ্যার';
+    openConfirm(
+      `আজকের ${label} হিসাব রিসেট?`,
+      `আপনার আজকের ${label} সবগুলো দোয়ার কাউন্টার শূন্য হয়ে যাবে।`,
+      () => {
+        const todayKey = getTodayKey();
+        if (state.records[todayKey]) {
+          state.records[todayKey][period] = {};
+          saveState();
+        }
+        renderDuas();
+        showToast(`আজকের ${label} হিসাব রিসেট করা হয়েছে`);
+      }
+    );
+  });
+
+  // Tasbih events
+  document.getElementById('presetList').addEventListener('click', (e) => {
+    const delId = e.target.getAttribute('data-del-preset');
+    if (delId) {
+      e.stopPropagation();
+      state.tasbih.customPresets = (state.tasbih.customPresets || []).filter(p => p.id !== delId);
+      if (state.tasbih.activeId === delId) {
+        state.tasbih.activeId = DEFAULT_PRESETS[0].id;
+      }
+      saveState();
+      renderTasbih();
+      showToast('কাস্টম জিকির মুছে ফেলা হয়েছে');
+      return;
+    }
+    const chip = e.target.closest('button[data-preset]');
+    if (!chip) return;
+    state.tasbih.activeId = chip.dataset.preset;
+    state.tasbih.count = 0;
+    state.tasbih.rounds = 0;
+    saveState();
+    renderTasbih();
+  });
+
+  document.getElementById('customZikirForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nameEl = document.getElementById('customZikirName');
+    const arEl = document.getElementById('customZikirArabic');
+    const name = nameEl.value.trim();
+    const arabic = arEl.value.trim();
+    if (!name) return;
+    const newId = 'custom_' + Date.now();
+    state.tasbih.customPresets = state.tasbih.customPresets || [];
+    state.tasbih.customPresets.push({ id: newId, name, arabic });
+    state.tasbih.activeId = newId;
+    state.tasbih.count = 0;
+    state.tasbih.rounds = 0;
+    nameEl.value = '';
+    arEl.value = '';
+    saveState();
+    renderTasbih();
+    showToast('নতুন জিকির যোগ করা হয়েছে');
+  });
+
+  document.getElementById('tasbihTapBtn').addEventListener('click', () => {
+    syncTasbihDate();
+    const todayKey = getTodayKey();
+    const rec = ensureDayRecord(todayKey);
+    state.tasbih.count += 1;
+    state.tasbih.todayTotal += 1;
+    state.tasbih.lifetime += 1;
+    rec.tasbihTotal = (rec.tasbihTotal || 0) + 1;
+
+    const target = state.tasbih.target;
+    if (target > 0 && state.tasbih.count % target === 0) {
+      state.tasbih.rounds += 1;
+      vibrate([50, 40, 80]);
+      playTone(720, 0.16);
+      showToast(`আলহামদুলিল্লাহ! ${toBn(state.tasbih.rounds)} রাউন্ড পূর্ণ হয়েছে`);
+    } else {
+      vibrate(18);
+      playTone(460, 0.04);
+    }
+    saveState();
+    renderTasbih();
+  });
+
+  document.getElementById('tasbihUndoBtn').addEventListener('click', () => {
+    if (state.tasbih.count <= 0) return;
+    const todayKey = getTodayKey();
+    const rec = ensureDayRecord(todayKey);
+    if (state.tasbih.target > 0 && state.tasbih.count % state.tasbih.target === 0 && state.tasbih.rounds > 0) {
+      state.tasbih.rounds -= 1;
+    }
+    state.tasbih.count -= 1;
+    state.tasbih.todayTotal = Math.max(0, state.tasbih.todayTotal - 1);
+    state.tasbih.lifetime = Math.max(0, state.tasbih.lifetime - 1);
+    rec.tasbihTotal = Math.max(0, (rec.tasbihTotal || 0) - 1);
+    saveState();
+    renderTasbih();
+  });
+
+  document.querySelectorAll('.target-chip').forEach(ch => {
+    ch.addEventListener('click', () => {
+      state.tasbih.target = Number(ch.dataset.target);
+      saveState();
+      renderTasbih();
+    });
+  });
+
+  document.getElementById('vibrateToggle').addEventListener('click', () => {
+    state.tasbih.vibrate = !state.tasbih.vibrate;
+    saveState();
+    renderTasbih();
+  });
+
+  document.getElementById('soundToggle').addEventListener('click', () => {
+    state.tasbih.sound = !state.tasbih.sound;
+    saveState();
+    renderTasbih();
+  });
+
+  document.getElementById('tasbihResetBtn').addEventListener('click', () => {
+    openConfirm(
+      'তসবিহ কাউন্টার রিসেট?',
+      'বর্তমান কাউন্ট এবং রাউন্ড শূন্য হবে (সর্বমোট রেকর্ড সংরক্ষিত থাকবে)।',
+      () => {
+        state.tasbih.count = 0;
+        state.tasbih.rounds = 0;
+        saveState();
+        renderTasbih();
+        showToast('কাউন্টার রিসেট করা হয়েছে');
+      }
+    );
+  });
+
+  // History events
+  document.getElementById('historyList').addEventListener('click', (e) => {
+    const row = e.target.closest('.history-row');
+    if (!row) return;
+    const d = row.dataset.histDate;
+    selectedHistoryDate = selectedHistoryDate === d ? null : d;
+    renderHistory();
+  });
+
+  document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+    openConfirm(
+      'সব ইতিহাস মুছে ফেলবেন?',
+      'সকল দিনের সকাল-সন্ধ্যার রেকর্ড ও সর্বমোট তসবিহ মুছে যাবে।',
+      () => {
+        state.records = {};
+        state.tasbih.count = 0;
+        state.tasbih.rounds = 0;
+        state.tasbih.todayTotal = 0;
+        state.tasbih.lifetime = 0;
+        selectedHistoryDate = null;
+        saveState();
+        renderHistory();
+        showToast('সকল ইতিহাস মুছে ফেলা হয়েছে');
+      }
+    );
+  });
+
+  document.getElementById('modalCancelBtn').addEventListener('click', closeConfirm);
+  document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+    const fn = modalAction;
+    closeConfirm();
+    if (fn) fn();
+  });
+  document.getElementById('confirmModal').addEventListener('click', (e) => {
+    if (e.target.id === 'confirmModal') closeConfirm();
+  });
+
+  // Init
+  document.getElementById('dateLine').textContent = formatBnDate(getTodayKey());
+  applyThemeAndFont();
+  renderDuas();
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "name": "সকাল-সন্ধ্যার মাসনূন দোয়া ও তসবিহ",
+  "short_name": "মাসনূন দোয়া",
+  "description": "সকাল-সন্ধ্যার মাসনূন দোয়া, ডিজিটাল তসবিহ কাউন্টার ও দৈনিক আমল ট্র্যাকার",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c1320",
+  "theme_color": "#0c1320",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
